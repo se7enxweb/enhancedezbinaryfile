@@ -75,23 +75,43 @@ class TemplateParseXMLOperator
             } break;
             case 'filecheck':
             {
-        		if ( trim( $operatorValue ) != '' )
-        		{
-        			$dom = new DOMDocument( '1.0', 'utf-8' );
-        			if ($dom->loadXML( $operatorValue ))
-        			{
-        				$FileAttributeValue = $dom->getElementsByTagName( 'Filename' )->item(0)->textContent;
-        				if( !$FileAttributeValue )
-        					$FileAttributeValue = $dom->getElementsByTagName( 'Filename' )->item(0)->getAttribute('value');
-        			}
-        			if(file_exists(eZSys::wwwDir().$FileAttributeValue)){
-        				$operatorValue=true;
-        			} else {
-        				$operatorValue=false;
-        			}
-        		}
+                $operatorValue = self::storedFileExists( $operatorValue );
             } break;
         }
+    }
+
+    /**
+     * Whether the file a collection attribute's binaryfile-info XML names (Filename, the path below the installation
+     * that eZHTTPFile::store() gave it) is still there. eZSys::wwwDir() is the site's URL prefix, not a directory, and
+     * is not put in front of the path.
+     *
+     * @param string $xmlText
+     * @return bool
+     */
+    static function storedFileExists( $xmlText )
+    {
+        $path = self::storedFilePath( $xmlText );
+        return $path !== '' && is_file( $path );
+    }
+
+    /**
+     * The Filename of a collection attribute's binaryfile-info XML, '' when there is none.
+     *
+     * @param string $xmlText
+     * @return string
+     */
+    static function storedFilePath( $xmlText )
+    {
+        if ( !is_string( $xmlText ) || trim( $xmlText ) === '' )
+            return '';
+        $dom = new DOMDocument( '1.0', 'utf-8' );
+        if ( !@$dom->loadXML( $xmlText ) )
+            return '';
+        $element = $dom->getElementsByTagName( 'Filename' )->item( 0 );
+        if ( !$element )
+            return '';
+        $path = $element->textContent !== '' ? $element->textContent : $element->getAttribute( 'value' );
+        return (string)$path;
     }
 }
 ?>

@@ -1,3 +1,23 @@
+Unreleased
+
+- Added: bin/php/grantdownloadpolicy.php gives enhancedezbinaryfile/download to every role that may read collected
+  information (infocollector/read or infocollector/*); a role with every module or with the policy already is left
+  alone. Without --apply it only lists the roles it would change. The site installers of sevenx-ezpackage call the
+  same class (enhancedezbinaryfileDownloadPolicy) after they set up the roles.
+- Added: The view enhancedezbinaryfile/download/<id> and the policy enhancedezbinaryfile/download. The link to an
+  uploaded file on the collected information page and in the form mail goes through it: the download folder
+  (var/<site>/storage/original/attachments) is not served by the installation's rewrite rules, so the old direct link
+  ended in "not found", and a rule that served it would have published every file anonymous visitors upload. Only a
+  file inside the download folder is sent, under the name it was uploaded with. Give the policy to the roles that read
+  collected information.
+- Fixed: The documentation no longer says the form mail attaches the file. On Exponential 6 the kernel sends the form
+  mail itself, without attachments, and kernel/content/collectinformation.php.addition belongs to the 4.x kernel; with
+  [Security] FullPathMail=enabled the mail carries the link to the file.
+- Fixed: The filecheck template operator works: it was implemented but not registered in
+  autoloads/eztemplateautoload.php, so {$attribute.data_text|filecheck} in the collected information template was an
+  unknown operator and the link to an uploaded file never showed. It also no longer puts the site's URL prefix
+  (eZSys::wwwDir()) in front of the stored path, which made the check fail for a site in a subdirectory.
+
 4.4.15 (2026-11-04)
 
 - Updated: The form mail is the kernel's HTML mail with a plain-text part.

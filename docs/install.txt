@@ -29,8 +29,8 @@ Installation instructions:
   [RemoveFiles]
   DownloadPath=original/attachments
 
-  Make sure the rewrite rules are set up correctly to ensure that these files
-  cannot be accessed directly (unless they should be.)
+  The rewrite rules of the installation do not serve these files; they are
+  opened through enhancedezbinaryfile/download/<id> (see below).
 
 - Modify the allowed file types that users will be allowed to upload under the
   [AllowedFileTypes] heading in extension/settings/module.ini.append.php. The mime is determined
@@ -39,28 +39,21 @@ Installation instructions:
   the filename.  Take extra care opening the attachments and use precautions
   (i.e. use an up to date virus scanner.)
 
-- To receive the binary files by email, additional code needs to be added to
-  file kernel/content/collectinformation.php 
+- The collected information mail carries no attachment. Exponential 6 sends the
+  form mail itself (the content/collectinformation view, sendCollectedMail()),
+  and the kernel/content/collectinformation.php.addition kept in this extension
+  belongs to the 4.x kernel: it cannot be pasted into the 6.x kernel. With
+  [Security] FullPathMail=enabled the mail carries a link to the file instead,
+  enhancedezbinaryfile/download/<id>, which sends the file to users with the
+  policy enhancedezbinaryfile/download (administrators have it).
 
-  An example of the modified file has been included in the
-  'extension/kernel/content' folder. 
-
-  PLEASE NOTE THAT MODIFYING THE KERNEL IS NOT RECOMMENDED.
-
-  The code that needs to be added has been marked with
-  //BEGIN ENHANCED BINARY EXTENSION MAIL CODE ADDITION
-  and
-  //END ENHANCED BINARY EXTENSION MAIL CODE ADDITION
-  It should go between the lines:
-
-            $mail->setSubject( $subject );
-->HERE
-            $mail->setBody( $templateResult );
-
-  It is possible to send mail to multiple recipients by adding:
-  $bcc=<address>
-  $mail->addBcc( $bcc );
-  to the collectinformation.php file
+- The uploaded files are not served by the web server: no rewrite rule of the
+  installation reaches the download folder, and none should, because anonymous
+  visitors may upload. Links on the collected information page and in the mail
+  go through enhancedezbinaryfile/download/<id>. Give the policy
+  enhancedezbinaryfile/download to the roles that read collected information:
+    php extension/enhancedezbinaryfile/bin/php/grantdownloadpolicy.php            (lists them)
+    php extension/enhancedezbinaryfile/bin/php/grantdownloadpolicy.php --apply    (changes them)
 
 - Make sure to use the following HTML code in the template that contains the
   enhanced eZBinaryFile datatype.

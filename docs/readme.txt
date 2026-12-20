@@ -26,11 +26,11 @@ Enhanced eZBinaryfile Datatype: Version: 1.0
 
 1. Context
 ----------
-This datatype was developed to make it possible to send binary files collected from forms as multipart MIME emails.
+This datatype was developed to make it possible to collect binary files with forms (information collection).
 
 2. Features
 -----------
-The Enhanced eZBinaryfile datatype makes it possible to use the information collector functionality to allow anonymous users to send files as attachments.
+The Enhanced eZBinaryfile datatype makes it possible to use the information collector functionality to allow anonymous users to upload files with a form. The collected information page and its mail link to the file through enhancedezbinaryfile/download/<id>, for users with the policy enhancedezbinaryfile/download. On Exponential 6 the mail carries the link, not the file (see install.txt).
 
 3. Example of use
 -----------------

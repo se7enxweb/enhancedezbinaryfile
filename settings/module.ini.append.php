@@ -1,5 +1,11 @@
 <?php /* #?ini charset="iso-8859-1"?
 
+# The module enhancedezbinaryfile: enhancedezbinaryfile/download/<id> sends a file a
+# visitor uploaded, to users with the policy enhancedezbinaryfile/download.
+[ModuleSettings]
+ExtensionRepositories[]=enhancedezbinaryfile
+ModuleList[]=enhancedezbinaryfile
+
 # These are the allowed file type extensions.  Beware of allowing any
 # extensions that can be executed.  Beware of a server setup that lets any
 # unexpected filetypes be executed.

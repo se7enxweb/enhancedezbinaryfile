@@ -1,5 +1,9 @@
 Unreleased
 
+- Added: bin/php/grantdownloadpolicy.php gives enhancedezbinaryfile/download to every role that may read collected
+  information (infocollector/read or infocollector/*); a role with every module or with the policy already is left
+  alone. Without --apply it only lists the roles it would change. The site installers of sevenx-ezpackage call the
+  same class (enhancedezbinaryfileDownloadPolicy) after they set up the roles.
 - Added: The view enhancedezbinaryfile/download/<id> and the policy enhancedezbinaryfile/download. The link to an
   uploaded file on the collected information page and in the form mail goes through it: the download folder
   (var/<site>/storage/original/attachments) is not served by the installation's rewrite rules, so the old direct link

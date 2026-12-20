@@ -51,7 +51,9 @@ Installation instructions:
   installation reaches the download folder, and none should, because anonymous
   visitors may upload. Links on the collected information page and in the mail
   go through enhancedezbinaryfile/download/<id>. Give the policy
-  enhancedezbinaryfile/download to the roles that read collected information.
+  enhancedezbinaryfile/download to the roles that read collected information:
+    php extension/enhancedezbinaryfile/bin/php/grantdownloadpolicy.php            (lists them)
+    php extension/enhancedezbinaryfile/bin/php/grantdownloadpolicy.php --apply    (changes them)
 
 - Make sure to use the following HTML code in the template that contains the
   enhanced eZBinaryFile datatype.

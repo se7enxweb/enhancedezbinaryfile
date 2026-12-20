@@ -25,9 +25,9 @@
 		{if eq($attribute.data_text|filecheck,true)}
 			{if $mail} {*text*}
 				{* This goes to the collectedinfo admin mail if enabled*}
-http://{ezini( "SiteSettings", "SiteURL" )}{$attribute.data_text|parsexml("Filename")|wash|ezroot(no)}
+{concat( 'enhancedezbinaryfile/download/', $attribute.id )|ezurl( no, full )}
 			{else} {*html*}
-					<br>{'Link'|i18n( 'design/standard/content/datatype' )}: <a href={$attribute.data_text|parsexml('Filename')|ezroot}>{$attribute.data_text|parsexml("OriginalFilename")}</a>
+					<br>{'Link'|i18n( 'design/standard/content/datatype' )}: <a href={concat( 'enhancedezbinaryfile/download/', $attribute.id )|ezurl}>{$attribute.data_text|parsexml("OriginalFilename")|wash}</a>
 			{/if}
 		{/if}
 	{/if}

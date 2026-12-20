@@ -102,16 +102,28 @@ class TemplateParseXMLOperator
      */
     static function storedFilePath( $xmlText )
     {
+        return self::storedFileValue( $xmlText, 'Filename' );
+    }
+
+    /**
+     * One value of a collection attribute's binaryfile-info XML (Filename, OriginalFilename, MimeType, ...), as an
+     * element's text or its value attribute; '' when the XML or the element is not there.
+     *
+     * @param string $xmlText
+     * @param string $name
+     * @return string
+     */
+    static function storedFileValue( $xmlText, $name )
+    {
         if ( !is_string( $xmlText ) || trim( $xmlText ) === '' )
             return '';
         $dom = new DOMDocument( '1.0', 'utf-8' );
         if ( !@$dom->loadXML( $xmlText ) )
             return '';
-        $element = $dom->getElementsByTagName( 'Filename' )->item( 0 );
+        $element = $dom->getElementsByTagName( $name )->item( 0 );
         if ( !$element )
             return '';
-        $path = $element->textContent !== '' ? $element->textContent : $element->getAttribute( 'value' );
-        return (string)$path;
+        return (string)( $element->textContent !== '' ? $element->textContent : $element->getAttribute( 'value' ) );
     }
 }
 ?>

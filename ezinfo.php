@@ -43,7 +43,7 @@ class enhancedezbinaryfileInfo
     {
         return array(
             'Name' => "Enhanced eZBinary File Type",
-            'Version' => "4.4.17",
+            'Version' => "4.4.18",
             'Official status' => "Supported",
             'Copyright' => "Copyright (c) 2010 Contactivity B.V.",
             'Info_url' => "https://github.com/se7enxweb/enhancedezbinaryfile",
